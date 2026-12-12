@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="bn" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>চাষের সাথী | ChasherSathi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="/" class="logo">চাষের সাথী</a>
+
+            <nav>
+                <a href="/">হোম</a>
+                <a href="/crop-cost">উৎপাদন খরচ</a>
+                <a href="/storage-decision">রাখবো না বেচবো</a>
+                <a href="/disease">রোগ নির্ণয়</a>
+                <a href="/storage-guide">সংরক্ষণ গাইড</a>
+                <a href="/help">সহায়তা</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <p class="hero-label">কৃষকের সিদ্ধান্তে প্রযুক্তির সহায়তা</p>
+
+                <h1>ফসল ঘরে তুলেছেন,<br>এখন রাখবেন না বেচবেন?</h1>
+
+                <p class="hero-description">
+                    ফসলের উৎপাদন খরচ, বাজারদর ও সংরক্ষণ ব্যয় বিবেচনা করে
+                    সিদ্ধান্ত নিন। পাশাপাশি জেনে নিন ফসলের সম্ভাব্য রোগ
+                    এবং প্রয়োজনীয় সংরক্ষণ নির্দেশনা।
+                </p>
+
+                <div class="hero-actions">
+                    <a href="/storage-decision" class="btn btn-primary">
+                        রাখবো না বেচবো?
+                    </a>
+
+                    <a href="/disease" class="btn btn-secondary">
+                        রোগ নির্ণয় করুন
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container section">
+            <div class="section-heading">
+                <p class="section-label">আমাদের সেবাসমূহ</p>
+                <h2>কৃষিকাজে সঠিক সিদ্ধান্ত নিন</h2>
+                <p>আপনার প্রয়োজনীয় সুবিধাটি বেছে নিন।</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <a href="/storage-decision" class="feature-card">
+                    <span class="feature-number">01</span>
+                    <h3>রাখবো না বেচবো?</h3>
+                    <p>
+                        এখন বিক্রি করলে কত লাভ হবে, আর সংরক্ষণ করলে
+                        ভবিষ্যতে কত লাভ হতে পারে তা হিসাব করুন।
+                    </p>
+                    <span class="feature-link">হিসাব করুন →</span>
+                </a>
+
+                <a href="/crop-cost" class="feature-card">
+                    <span class="feature-number">02</span>
+                    <h3>উৎপাদন খরচ</h3>
+                    <p>
+                        প্রতি বিঘার খরচ ও উৎপাদনের পরিমাণ দিয়ে
+                        প্রতি কেজি ফসলের খরচ নির্ণয় করুন।
+                    </p>
+                    <span class="feature-link">হিসাব করুন →</span>
+                </a>
+
+                <a href="/disease" class="feature-card">
+                    <span class="feature-number">03</span>
+                    <h3>রোগ নির্ণয়</h3>
+                    <p>
+                        ফসলের দৃশ্যমান লক্ষণ নির্বাচন করে সম্ভাব্য
+                        রোগের সঙ্গে মিল খুঁজে দেখুন।
+                    </p>
+                    <span class="feature-link">রোগ শনাক্ত করুন →</span>
+                </a>
+
+                <a href="/storage-guide" class="feature-card">
+                    <span class="feature-number">04</span>
+                    <h3>সংরক্ষণ নির্দেশিকা</h3>
+                    <p>
+                        পেঁয়াজ ও আলু সংরক্ষণের সাধারণ নিয়ম এবং
+                        পচনশীলতার লক্ষণ সম্পর্কে জানুন।
+                    </p>
+                    <span class="feature-link">নির্দেশনা দেখুন →</span>
+                </a>
+
+                <a href="/land-converter" class="feature-card">
+                    <span class="feature-number">05</span>
+                    <h3>জমির হিসাব</h3>
+                    <p>
+                        শতাংশ, কাঠা, বিঘা ও একরের মধ্যে
+                        জমির পরিমাপ রূপান্তর করুন।
+                    </p>
+                    <span class="feature-link">রূপান্তর করুন →</span>
+                </a>
+
+                <a href="/help" class="feature-card">
+                    <span class="feature-number">06</span>
+                    <h3>কৃষি সহায়তা</h3>
+                    <p>
+                        কৃষি সংক্রান্ত প্রয়োজনীয় যোগাযোগ ও
+                        সহায়তার তথ্য খুঁজে নিন।
+                    </p>
+                    <span class="feature-link">সহায়তা নিন →</span>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="crop-section">
+            <div class="container crop-content">
+                <p class="section-label">আমাদের লক্ষ্য</p>
+                <h2>তথ্যভিত্তিক কৃষি সিদ্ধান্ত</h2>
+                <p>
+                    চাষের সাথী মূলত বাংলাদেশের পেঁয়াজ ও আলু চাষিদের
+                    ফসল বিক্রি, সংরক্ষণ এবং সম্ভাব্য রোগ সম্পর্কে
+                    সিদ্ধান্ত গ্রহণে সহায়তা করার একটি উদ্যোগ।
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <h3>চাষের সাথী | ChasherSathi</h3>
+            <p>কৃষকের সিদ্ধান্তে প্রযুক্তির সহায়তা</p>
+
+            <p class="disclaimer" th:text="${disclaimer}">
+                সংখ্যা ও তথ্য ডেমো, সিদ্ধান্তের আগে কৃষি কর্মকর্তার পরামর্শ নিন।
+            </p>
+
+            <p class="copyright">
+                © 2026 ChasherSathi. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

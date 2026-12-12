@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="bn" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রোগ নির্ণয় | চাষের সাথী</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container navbar">
+        <a href="/" class="logo">চাষের সাথী</a>
+        <nav>
+            <a href="/">হোম</a>
+            <a href="/crop-cost">উৎপাদন খরচ</a>
+            <a href="/storage-decision">রাখবো না বেচবো</a>
+            <a href="/disease">রোগ নির্ণয়</a>
+            <a href="/storage-guide">সংরক্ষণ গাইড</a>
+            <a href="/help">সহায়তা</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container page-content">
+
+    <section class="page-heading">
+        <p class="section-label">ফসলের স্বাস্থ্য</p>
+        <h1>সম্ভাব্য রোগ নির্ণয়</h1>
+        <p>আপনার ফসলের দৃশ্যমান লক্ষণ নির্বাচন করুন। নির্বাচিত লক্ষণের সঙ্গে ডেমো তথ্যভান্ডারের রোগের লক্ষণ মিলিয়ে সম্ভাব্য ফলাফল দেখানো হবে।</p>
+    </section>
+
+    <section class="calculator-card">
+
+        <form action="/disease/diagnose" method="post">
+
+            <div class="form-group">
+                <label for="cropType">ফসল নির্বাচন করুন</label>
+                <select id="cropType" name="cropType" required>
+                    <option value="">ফসল নির্বাচন করুন</option>
+                    <option value="ONION"
+                            th:selected="${selectedCrop != null and selectedCrop.name() == 'ONION'}">
+                        পেঁয়াজ
+                    </option>
+                    <option value="POTATO"
+                            th:selected="${selectedCrop != null and selectedCrop.name() == 'POTATO'}">
+                        আলু
+                    </option>
+                </select>
+            </div>
+
+            <div id="onionSymptoms" class="crop-symptoms" hidden>
+
+                <h3 class="form-section-title">পেঁয়াজের লক্ষণ</h3>
+
+                <div class="symptom-list">
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতায় বেগুনি বা বাদামি দাগ">
+                        পাতায় বেগুনি বা বাদামি দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="দাগ লম্বাটে আকৃতির">
+                        পাতায় লম্বাটে দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="দাগের চারপাশে হলুদ অংশ">
+                        দাগের চারপাশে হলুদ অংশ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতার আগা শুকিয়ে যাওয়া">
+                        পাতার আগা শুকিয়ে যাচ্ছে
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতায় ফ্যাকাশে দাগ">
+                        পাতায় ফ্যাকাশে দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতার ওপর ধূসর বা বেগুনি ছত্রাকের আবরণ">
+                        পাতায় ধূসর বা বেগুনি ছত্রাকের আবরণ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="কুয়াশা ও আর্দ্র আবহাওয়া">
+                        কুয়াশা ও আর্দ্র আবহাওয়া
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতা হলুদ হয়ে যাওয়া">
+                        পাতা হলুদ হয়ে যাচ্ছে
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতায় হলুদ বা বাদামি দাগ">
+                        পাতায় হলুদ বা বাদামি দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতা শুকিয়ে যাওয়া">
+                        পাতা শুকিয়ে যাচ্ছে
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতায় কালচে দাগ">
+                        পাতায় কালচে দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পেঁয়াজের গোড়ার অংশ পচে যাওয়া">
+                        পেঁয়াজের গোড়ার অংশ পচে যাচ্ছে
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="শিকড় দুর্বল বা নষ্ট হওয়া">
+                        শিকড় দুর্বল বা নষ্ট হয়ে যাচ্ছে
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পেঁয়াজের গোড়ায় পচনের লক্ষণ">
+                        পেঁয়াজের গোড়ায় পচনের লক্ষণ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="সংরক্ষিত পেঁয়াজে কালো গুঁড়ার মতো আবরণ">
+                        সংরক্ষিত পেঁয়াজে কালো গুঁড়ার মতো আবরণ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পেঁয়াজের বাইরের খোসায় কালো দাগ">
+                        পেঁয়াজের বাইরের খোসায় কালো দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পেঁয়াজ নরম হয়ে যাওয়া">
+                        পেঁয়াজ নরম হয়ে যাচ্ছে
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="সংরক্ষণের স্থানে আর্দ্রতা বেশি">
+                        সংরক্ষণের স্থানে আর্দ্রতা বেশি
+                    </label>
+                </div>
+            </div>
+
+            <div id="potatoSymptoms" class="crop-symptoms" hidden>
+
+                <h3 class="form-section-title">আলুর লক্ষণ</h3>
+
+                <div class="symptom-list">
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতায় পানিভেজা বাদামি দাগ">
+                        পাতায় পানিভেজা বাদামি দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতায় অনিয়মিত কালচে দাগ">
+                        পাতায় অনিয়মিত কালচে দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতার নিচে সাদা ছত্রাকের আবরণ">
+                        পাতার নিচে সাদা ছত্রাকের আবরণ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="ঠান্ডা ও আর্দ্র আবহাওয়া">
+                        ঠান্ডা ও আর্দ্র আবহাওয়া
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পুরোনো পাতায় বাদামি দাগ">
+                        পুরোনো পাতায় বাদামি দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="দাগের মধ্যে গোলাকার বলয়ের মতো চিহ্ন">
+                        দাগের মধ্যে গোলাকার বলয়ের মতো চিহ্ন
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="দাগের চারপাশে হলুদ অংশ">
+                        দাগের চারপাশে হলুদ অংশ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="পাতা শুকিয়ে যাওয়া">
+                        পাতা শুকিয়ে যাচ্ছে
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="গাছ হঠাৎ নেতিয়ে পড়া">
+                        গাছ হঠাৎ নেতিয়ে পড়ছে
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="গাছের গোড়া দুর্বল হওয়া">
+                        গাছের গোড়া দুর্বল হয়ে যাচ্ছে
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="গোড়া বা শিকড়ে পচনের লক্ষণ">
+                        গোড়া বা শিকড়ে পচনের লক্ষণ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="আলুর গায়ে খসখসে দাগ">
+                        আলুর গায়ে খসখসে দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="আলুর গায়ে উঁচু বা বসে যাওয়া ক্ষত">
+                        আলুর গায়ে উঁচু বা বসে যাওয়া ক্ষত
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="আলুর খোসায় বাদামি দাগ">
+                        আলুর খোসায় বাদামি দাগ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="আলুর গায়ের উপরিভাগে ক্ষত">
+                        আলুর গায়ের উপরিভাগে ক্ষত
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="সংরক্ষিত আলুতে শুকনো পচন">
+                        সংরক্ষিত আলুতে শুকনো পচন
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="আলুর ভেতরে বাদামি পচা অংশ">
+                        আলুর ভেতরে বাদামি পচা অংশ
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="আলুর গায়ে কুঁচকে যাওয়া">
+                        আলুর গায়ে কুঁচকে যাওয়া
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" name="selectedSymptoms" value="আলু শুকিয়ে ও হালকা হয়ে যাওয়া">
+                        আলু শুকিয়ে ও হালকা হয়ে যাচ্ছে
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                সম্ভাব্য রোগ নির্ণয় করুন
+            </button>
+
+        </form>
+
+        <div class="error-message" th:if="${errorMessage != null}">
+            <p th:text="${errorMessage}"></p>
+        </div>
+
+        <div class="result-card" th:if="${diagnosisCompleted}">
+
+            <h2>সম্ভাব্য রোগের ফলাফল</h2>
+
+            <p th:if="${hasResults == false}" th:text="${noResultMessage}"></p>
+
+            <div class="disease-result"
+                 th:each="match, status : ${results}">
+
+                <h3>
+                    <span th:text="${status.count}"></span>.
+                    <span th:text="${match.disease.diseaseName}"></span>
+                </h3>
+
+                <p th:text="${match.matchSummary}"></p>
+
+                <p>
+                    নির্বাচিত লক্ষণের সঙ্গে মিল:
+                    <strong th:text="${match.matchedSymptoms}"></strong>
+                    /
+                    <span th:text="${match.totalSymptoms}"></span>
+                </p>
+
+                <p>
+                    মিলের অনুপাত:
+                    <strong th:text="${match.matchPercentage + '%'}"></strong>
+                </p>
+
+                <div class="disease-details">
+                    <h4>রোগের পরিচিতি</h4>
+                    <p th:text="${match.disease.description}"></p>
+
+                    <h4>সম্ভাব্য ক্ষতি</h4>
+                    <p th:text="${match.disease.damage}"></p>
+
+                    <h4>প্রাথমিক করণীয়</h4>
+                    <ul>
+                        <li th:each="action : ${match.disease.initialActions}"
+                            th:text="${action}"></li>
+                    </ul>
+
+                    <h4>প্রতিরোধের উপায়</h4>
+                    <ul>
+                        <li th:each="prevention : ${match.disease.prevention}"
+                            th:text="${prevention}"></li>
+                    </ul>
+
+                    <h4>বিশেষজ্ঞের পরামর্শ</h4>
+                    <p th:text="${match.disease.expertAdvice}"></p>
+
+                    <p class="source-info">
+                        তথ্যসূত্র:
+                        <span th:text="${match.disease.source}"></span>
+                    </p>
+                </div>
+            </div>
+
+            <p class="disclaimer">
+                সতর্কতা: এটি শিক্ষামূলক ডেমো তথ্যের ভিত্তিতে লক্ষণের মিল, নিশ্চিত রোগ নির্ণয় নয়। এখানে দেখানো মিলের অনুপাত রোগ হওয়ার সম্ভাবনা বা রোগের তীব্রতা নির্দেশ করে না। কোনো ওষুধ প্রয়োগের আগে উপজেলা কৃষি কর্মকর্তা বা কৃষি বিশেষজ্ঞের পরামর্শ নিন।
+            </p>
+
+        </div>
+
+    </section>
+
+    <a href="/" class="back-link">← হোম পেজে ফিরে যান</a>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p class="disclaimer">সংখ্যা ও তথ্য ডেমো, সিদ্ধান্তের আগে কৃষি কর্মকর্তার পরামর্শ নিন।</p>
+        <p class="copyright">© 2026 ChasherSathi. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    const cropSelector = document.getElementById("cropType");
+    const onionSymptoms = document.getElementById("onionSymptoms");
+    const potatoSymptoms = document.getElementById("potatoSymptoms");
+
+    function updateSymptoms() {
+        const selectedCrop = cropSelector.value;
+
+        onionSymptoms.hidden = selectedCrop !== "ONION";
+        potatoSymptoms.hidden = selectedCrop !== "POTATO";
+
+        if (selectedCrop !== "ONION") {
+            onionSymptoms.querySelectorAll("input").forEach(input => {
+                input.checked = false;
+                input.disabled = true;
+            });
+        } else {
+            onionSymptoms.querySelectorAll("input").forEach(input => {
+                input.disabled = false;
+            });
+        }
+
+        if (selectedCrop !== "POTATO") {
+            potatoSymptoms.querySelectorAll("input").forEach(input => {
+                input.checked = false;
+                input.disabled = true;
+            });
+        } else {
+            potatoSymptoms.querySelectorAll("input").forEach(input => {
+                input.disabled = false;
+            });
+        }
+    }
+
+    cropSelector.addEventListener("change", updateSymptoms);
+    updateSymptoms();
+</script>
+
+</body>
+</html>

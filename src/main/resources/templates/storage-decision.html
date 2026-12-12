@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="bn" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রাখবো না বেচবো | চাষের সাথী</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container navbar">
+        <a href="/" class="logo">চাষের সাথী</a>
+        <nav>
+            <a href="/">হোম</a>
+            <a href="/crop-cost">উৎপাদন খরচ</a>
+            <a href="/storage-decision">রাখবো না বেচবো</a>
+            <a href="/disease">রোগ নির্ণয়</a>
+            <a href="/storage-guide">সংরক্ষণ গাইড</a>
+            <a href="/help">সহায়তা</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container page-content">
+
+    <section class="page-heading">
+        <p class="section-label">সঠিক বিক্রির সিদ্ধান্ত</p>
+        <h1>রাখবো না বেচবো?</h1>
+        <p>এখন বিক্রি করলে অথবা সংরক্ষণ করে পরে বিক্রি করলে কোনটিতে বেশি লাভ হতে পারে, তা হিসাব করুন।</p>
+    </section>
+
+    <section class="calculator-card">
+
+        <div class="section-heading">
+            <h2>আপনার ফসলের তথ্য দিন</h2>
+            <p>নিচের ৮টি তথ্য দিলেই সম্ভাব্য লাভ-ক্ষতির হিসাব পাওয়া যাবে।</p>
+        </div>
+
+        <form action="/storage-decision/calculate" method="post">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="cropType">১. কোন ফসল?</label>
+                    <select id="cropType" name="cropType" required>
+                        <option value="">ফসল নির্বাচন করুন</option>
+                        <option value="ONION" th:selected="${selectedCrop != null and selectedCrop.name() == 'ONION'}">পেঁয়াজ</option>
+                        <option value="POTATO" th:selected="${selectedCrop != null and selectedCrop.name() == 'POTATO'}">আলু</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantityKg">২. মোট ফসলের পরিমাণ (কেজি)</label>
+                    <input type="number" id="quantityKg" name="quantityKg"
+                           min="0.01" step="0.01" placeholder="যেমন: 1000"
+                           th:value="${quantityKg}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="costPerKg">৩. উৎপাদন খরচ (টাকা/কেজি)</label>
+                    <input type="number" id="costPerKg" name="costPerKg"
+                           min="0" step="0.01" placeholder="যেমন: 25"
+                           th:value="${costPerKg}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="currentPricePerKg">৪. বর্তমান বাজারদর (টাকা/কেজি)</label>
+                    <input type="number" id="currentPricePerKg"
+                           name="currentPricePerKg" min="0.01"
+                           step="0.01" placeholder="যেমন: 35"
+                           th:value="${currentPricePerKg}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="futurePricePerKg">৫. ভবিষ্যতে সম্ভাব্য দাম (টাকা/কেজি)</label>
+                    <input type="number" id="futurePricePerKg"
+                           name="futurePricePerKg" min="0.01"
+                           step="0.01" placeholder="যেমন: 42"
+                           th:value="${futurePricePerKg}" required>
+                    <small>এটি আপনার অনুমান; নিশ্চিত বাজারদর নয়।</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="storageDays">৬. কত দিন সংরক্ষণ করবেন?</label>
+                    <input type="number" id="storageDays" name="storageDays"
+                           min="1" step="1" placeholder="যেমন: 30"
+                           th:value="${storageDays}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="totalStorageRent">৭. মোট সংরক্ষণ ভাড়া (টাকা)</label>
+                    <input type="number" id="totalStorageRent"
+                           name="totalStorageRent" min="0"
+                           step="0.01" placeholder="যেমন: 2000"
+                           th:value="${totalStorageRent}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="spoilageRate">৮. সম্ভাব্য নষ্ট হওয়ার হার (%)</label>
+                    <input type="number" id="spoilageRate"
+                           name="spoilageRate" min="0"
+                           max="99.99" step="0.01" placeholder="যেমন: 5"
+                           th:value="${spoilageRate}" required>
+                    <small>কত শতাংশ ফসল নষ্ট হতে পারে বলে অনুমান করছেন?</small>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                লাভ-ক্ষতি হিসাব করুন
+            </button>
+
+        </form>
+
+        <div class="error-message" th:if="${errorMessage != null}">
+            <p th:text="${errorMessage}"></p>
+        </div>
+
+        <section class="result-card" th:if="${result != null}">
+
+            <h2>আপনার হিসাবের ফলাফল</h2>
+
+            <div class="result-row">
+                <span>মোট উৎপাদন খরচ</span>
+                <strong th:text="${#numbers.formatDecimal(result.totalProductionCost, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>এখন বিক্রি করলে মোট আয়</span>
+                <strong th:text="${#numbers.formatDecimal(result.sellNowRevenue, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>এখন বিক্রি করলে লাভ / ক্ষতি</span>
+                <strong th:text="${#numbers.formatDecimal(result.sellNowProfit, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>সংরক্ষণের পর বিক্রিযোগ্য ফসল</span>
+                <strong th:text="${#numbers.formatDecimal(result.saleableQuantity, 1, 2)}"></strong> কেজি
+            </div>
+
+            <div class="result-row">
+                <span>সম্ভাব্য নষ্ট ফসল</span>
+                <strong th:text="${#numbers.formatDecimal(result.spoiledQuantity, 1, 2)}"></strong> কেজি
+            </div>
+
+            <div class="result-row">
+                <span>সংরক্ষণের পর বিক্রির মোট আয়</span>
+                <strong th:text="${#numbers.formatDecimal(result.storedRevenue, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>সংরক্ষণ ভাড়া</span>
+                <strong th:text="${#numbers.formatDecimal(result.storageRent, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>মূলধন আটকে থাকার খরচ</span>
+                <strong th:text="${#numbers.formatDecimal(result.opportunityCost, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>সংরক্ষণ করে বিক্রি করলে নিট লাভ / ক্ষতি</span>
+                <strong th:text="${#numbers.formatDecimal(result.storedNetProfit, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>এখন বিক্রির তুলনায় অতিরিক্ত লাভ / ক্ষতি</span>
+                <strong th:text="${#numbers.formatDecimal(result.extraProfit, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>প্রতিদিনের গড় অতিরিক্ত লাভ / ক্ষতি</span>
+                <strong th:text="${#numbers.formatDecimal(result.averageDailyExtraProfit, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>সংরক্ষণ লাভজনক হওয়ার ন্যূনতম ভবিষ্যৎ দাম</span>
+                <strong th:text="${#numbers.formatDecimal(result.breakEvenFuturePrice, 1, 2)}"></strong> টাকা/কেজি
+            </div>
+
+            <div class="decision-panel">
+                <h3 th:text="${result.decisionMessage}"></h3>
+                <p th:text="${result.decisionExplanation}"></p>
+            </div>
+
+            <h3>বাজারদরের তিনটি সম্ভাব্য পরিস্থিতি</h3>
+
+            <div class="result-row">
+                <span>ভবিষ্যৎ দাম ১০% কমলে</span>
+                <strong th:text="${#numbers.formatDecimal(result.lowerScenarioExtraProfit, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>ভবিষ্যৎ দাম একই থাকলে</span>
+                <strong th:text="${#numbers.formatDecimal(result.expectedScenarioExtraProfit, 1, 2)}"></strong> টাকা
+            </div>
+
+            <div class="result-row">
+                <span>ভবিষ্যৎ দাম ১০% বাড়লে</span>
+                <strong th:text="${#numbers.formatDecimal(result.higherScenarioExtraProfit, 1, 2)}"></strong> টাকা
+            </div>
+
+            <p class="disclaimer">
+                এই ফলাফল আপনার দেওয়া তথ্যের ভিত্তিতে তৈরি আনুমানিক হিসাব।
+                বাজারদর, সংরক্ষণের পরিবেশ ও প্রকৃত নষ্ট হওয়ার হার পরিবর্তিত হতে পারে।
+                মূলধন আটকে থাকার খরচ এই হিসাবের অন্তর্ভুক্ত নয়।
+                চূড়ান্ত সিদ্ধান্তের আগে কৃষি কর্মকর্তার পরামর্শ নিন।
+            </p>
+
+        </section>
+
+    </section>
+
+    <a href="/" class="back-link">← হোম পেজে ফিরে যান</a>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p class="disclaimer">সংখ্যা ও তথ্য ডেমো, সিদ্ধান্তের আগে কৃষি কর্মকর্তার পরামর্শ নিন।</p>
+        <p class="copyright">© 2026 ChasherSathi. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

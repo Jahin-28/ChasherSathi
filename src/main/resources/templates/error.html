@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="bn" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সমস্যা হয়েছে | চাষের সাথী</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>চাষের সাথী</h1>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>দুঃখিত! একটি সমস্যা হয়েছে।</h2>
+
+            <p th:if="${errorMessage != null}"
+               th:text="${errorMessage}"></p>
+
+            <p th:unless="${errorMessage != null}">
+                আপনার অনুরোধটি সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।
+            </p>
+
+            <a th:href="@{/}" class="button">হোম পেজে ফিরে যান</a>
+        </section>
+    </main>
+</body>
+</html>

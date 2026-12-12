@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="bn" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>উৎপাদন খরচ | চাষের সাথী</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container navbar">
+        <a href="/" class="logo">চাষের সাথী</a>
+        <nav>
+            <a href="/">হোম</a>
+            <a href="/crop-cost">উৎপাদন খরচ</a>
+            <a href="/storage-decision">রাখবো না বেচবো</a>
+            <a href="/disease">রোগ নির্ণয়</a>
+            <a href="/storage-guide">সংরক্ষণ গাইড</a>
+            <a href="/help">সহায়তা</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container page-content">
+
+    <section class="page-heading">
+        <p class="section-label">ফসলের হিসাব</p>
+        <h1>উৎপাদন খরচ নির্ণয়</h1>
+        <p>প্রতি বিঘায় মোট খরচ ও উৎপাদনের পরিমাণ দিয়ে প্রতি কেজির খরচ বের করুন।</p>
+    </section>
+
+    <section class="calculator-card">
+        <form action="/crop-cost/calculate" method="post">
+
+            <div class="form-group">
+                <label for="totalCostPerBigha">প্রতি বিঘায় মোট উৎপাদন খরচ (টাকা)</label>
+                <input type="number" id="totalCostPerBigha"
+                       name="totalCostPerBigha" min="0.01"
+                       step="0.01" placeholder="যেমন: 30000" required>
+            </div>
+
+            <div class="form-group">
+                <label for="yieldPerBigha">প্রতি বিঘায় মোট উৎপাদন (কেজি)</label>
+                <input type="number" id="yieldPerBigha"
+                       name="yieldPerBigha" min="0.01"
+                       step="0.01" placeholder="যেমন: 1500" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                খরচ নির্ণয় করুন
+            </button>
+        </form>
+
+        <div class="result-card" th:if="${costPerKg != null}">
+            <p>প্রতি কেজি উৎপাদন খরচ</p>
+            <h2>
+                <span th:text="${#numbers.formatDecimal(costPerKg, 1, 2)}"></span>
+                টাকা
+            </h2>
+            <p>
+                মোট খরচ:
+                <span th:text="${totalCostPerBigha}"></span> টাকা
+            </p>
+            <p>
+                মোট উৎপাদন:
+                <span th:text="${yieldPerBigha}"></span> কেজি
+            </p>
+        </div>
+
+        <div class="error-message" th:if="${errorMessage != null}">
+            <p th:text="${errorMessage}"></p>
+        </div>
+    </section>
+
+    <a href="/" class="back-link">← হোম পেজে ফিরে যান</a>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p class="disclaimer">
+            সংখ্যা ও তথ্য ডেমো, সিদ্ধান্তের আগে কৃষি কর্মকর্তার পরামর্শ নিন।
+        </p>
+        <p class="copyright">© 2026 ChasherSathi. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="bn" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ফসল সংরক্ষণ নির্দেশিকা | চাষের সাথী</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>চাষের সাথী</h1>
+        <nav>
+            <a th:href="@{/}">হোম</a>
+            <a th:href="@{/crop-cost}">উৎপাদন খরচ</a>
+            <a th:href="@{/storage-decision}">রাখবো না বেচবো</a>
+            <a th:href="@{/disease}">রোগ নির্ণয়</a>
+            <a th:href="@{/land-converter}">জমির মাপ</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>ফসল সংরক্ষণ নির্দেশিকা</h2>
+            <p>সঠিকভাবে ফসল সংরক্ষণ করলে পচন ও অপচয় কমানো সম্ভব।</p>
+        </section>
+
+        <section class="card">
+            <h2>পেঁয়াজ সংরক্ষণ</h2>
+
+            <h3>সংরক্ষণের নিয়ম</h3>
+            <ul>
+                <li th:each="advice : ${onionAdvice}"
+                    th:text="${advice}"></li>
+            </ul>
+
+            <h3>নষ্ট হওয়ার লক্ষণ</h3>
+            <ul>
+                <li th:each="sign : ${onionSigns}"
+                    th:text="${sign}"></li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>আলু সংরক্ষণ</h2>
+
+            <h3>সংরক্ষণের নিয়ম</h3>
+            <ul>
+                <li th:each="advice : ${potatoAdvice}"
+                    th:text="${advice}"></li>
+            </ul>
+
+            <h3>নষ্ট হওয়ার লক্ষণ</h3>
+            <ul>
+                <li th:each="sign : ${potatoSigns}"
+                    th:text="${sign}"></li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h3>সতর্কতা</h3>
+            <p>সংরক্ষণের পদ্ধতি ফসলের জাত, আবহাওয়া ও গুদামের পরিবেশের ওপর নির্ভর করে। প্রয়োজনে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।</p>
+        </section>
+
+        <p class="disclaimer">
+            সংখ্যা ও তথ্য ডেমো, সিদ্ধান্তের আগে কৃষি কর্মকর্তার পরামর্শ নিন।
+        </p>
+    </main>
+</body>
+</html>

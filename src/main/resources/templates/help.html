@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="bn" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কৃষি সহায়তা | চাষের সাথী</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>চাষের সাথী</h1>
+        <nav>
+            <a th:href="@{/}">হোম</a>
+            <a th:href="@{/crop-cost}">উৎপাদন খরচ</a>
+            <a th:href="@{/storage-decision}">রাখবো না বেচবো</a>
+            <a th:href="@{/disease}">রোগ নির্ণয়</a>
+            <a th:href="@{/storage-guide}">সংরক্ষণ নির্দেশিকা</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>কৃষি সহায়তা কেন্দ্র</h2>
+            <p>কৃষি বিষয়ক পরামর্শ ও প্রয়োজনীয় সহায়তার জন্য সরকারি সেবার সঙ্গে যোগাযোগ করুন।</p>
+        </section>
+
+        <section class="card">
+            <h2 th:text="${helpInfo.serviceName}">কৃষি কল সেন্টার</h2>
+
+            <h3>
+                হটলাইন:
+                <span th:text="${helpInfo.phoneNumber}"></span>
+            </h3>
+
+            <p>
+                যোগাযোগের সময়:
+                <span th:text="${helpInfo.availableTime}"></span>
+            </p>
+
+            <p>
+                সাপ্তাহিক সময়সূচি:
+                <span th:text="${helpInfo.weeklySchedule}"></span>
+            </p>
+
+            <p>
+                কল চার্জ:
+                <span th:text="${helpInfo.callCharge}"></span>
+            </p>
+
+            <p>
+                ওয়েবসাইট:
+                <a th:href="${helpInfo.website}"
+                   th:text="${helpInfo.website}"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+            </p>
+
+            <p>সময় ও চার্জের তথ্য প্রকাশের আগে সরকারি সূত্র থেকে যাচাই করতে হবে।</p>
+        </section>
+
+        <section class="card">
+            <h2>উপজেলা কৃষি অফিস</h2>
+            <p th:text="${localOfficeAdvice}"></p>
+        </section>
+
+        <section class="card">
+            <h2>জরুরি পরামর্শ</h2>
+            <ul>
+                <li>রোগ শনাক্ত করতে প্রয়োজনে আক্রান্ত গাছের ছবি সংগ্রহ করুন।</li>
+                <li>নিজে থেকে কোনো বালাইনাশক বা ওষুধের মাত্রা নির্ধারণ করবেন না।</li>
+                <li>কৃষি কর্মকর্তার পরামর্শ অনুযায়ী ব্যবস্থা নিন।</li>
+            </ul>
+        </section>
+
+        <p class="disclaimer">
+            সংখ্যা ও তথ্য ডেমো, সিদ্ধান্তের আগে কৃষি কর্মকর্তার পরামর্শ নিন।
+        </p>
+    </main>
+</body>
+</html>
